@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متتبع مباريات نادي برشلونة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <div class="logo-icon">FCB</div>
+                        <h1 class="logo-text">نادي برشلونة</h1>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle" aria-label="تبديل الوضع المظلم">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                </div>
+                
+                <nav class="nav-tabs">
+                    <button class="nav-tab active" data-filter="all">جميع المباريات</button>
+                    <button class="nav-tab" data-filter="الدوري الإسباني">الدوري الإسباني</button>
+                    <button class="nav-tab" data-filter="دوري الأبطال">دوري الأبطال</button>
+                    <button class="nav-tab" data-filter="كأس الملك">كأس الملك</button>
+                </nav>
+                
+                <div class="search-section">
+                    <div class="search-container">
+                        <input type="text" class="search-input" placeholder="البحث عن المباريات أو الخصوم..." id="searchInput">
+                        <button class="search-button">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.35-4.35"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="timezone-indicator">
+                        جميع الأوقات بتوقيت السعودية (UTC+3)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="matches-section">
+                <div class="section-header">
+                    <h2 class="section-title">المباريات القادمة</h2>
+                    <div class="matches-count" id="matchesCount">52 مباراة</div>
+                </div>
+                
+                <div class="matches-grid" id="matchesGrid">
+                    <!-- Matches will be populated by JavaScript -->
+                </div>
+                
+                <div class="loading" id="loading">
+                    <div class="loading-spinner"></div>
+                    <p>جاري تحميل المباريات...</p>
+                </div>
+                
+                <div class="no-results hidden" id="noResults">
+                    <div class="no-results-icon">⚽</div>
+                    <h3>لم يتم العثور على مباريات</h3>
+                    <p>جرب تعديل البحث أو معايير التصفية</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Match Detail Modal -->
+    <div class="modal hidden" id="matchModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">تفاصيل المباراة</h3>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Match details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 متتبع مباريات نادي برشلونة. أكثر من نادي.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
